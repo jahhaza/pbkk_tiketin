@@ -1,0 +1,264 @@
+/* ==========================================================================
+   TIKETIN UI v2 – lapisan desain (dimuat setelah mtix.css)
+   Fokus: tipografi tegas, kedalaman lembut, warna merek konsisten,
+   area sentuh besar, dan animasi halus yang menghormati reduced-motion.
+   ========================================================================== */
+:root {
+    --tk-font: 'Plus Jakarta Sans', 'Poppins', system-ui, -apple-system, sans-serif;
+    --tk-primary: #0E2A5C;
+    --tk-secondary: #2F5BFF;
+    --tk-violet: #7C3AED;
+    --tk-pink: #EC4899;
+    --tk-accent: #FFB020;
+    --tk-ink: #0B1324;
+    --tk-muted: #667085;
+    --tk-line: #E6EAF2;
+    --tk-page: #F5F7FC;
+    --tk-soft: #EEF2FF;
+    --tk-grad: linear-gradient(135deg, #2F5BFF 0%, #7C3AED 100%);
+    --tk-grad-deep: linear-gradient(135deg, #0B1E47 0%, #1E3A8A 45%, #5B21B6 100%);
+    --tk-shadow-sm: 0 1px 2px rgba(16,24,40,.05), 0 1px 3px rgba(16,24,40,.06);
+    --tk-shadow: 0 4px 6px -2px rgba(16,24,40,.04), 0 12px 24px -6px rgba(16,24,40,.10);
+    --tk-shadow-lg: 0 24px 48px -12px rgba(16,24,40,.22);
+    --tk-shadow-brand: 0 10px 24px -8px rgba(47,91,255,.55);
+    --tk-radius: 18px;
+    --bs-body-font-family: var(--tk-font);
+}
+
+body.tk-app { font-family: var(--tk-font); background: var(--tk-page); -webkit-font-smoothing: antialiased; letter-spacing: -.005em; }
+body.tk-app h1, body.tk-app h2, body.tk-app h3, body.tk-app h4, body.tk-app h5, body.tk-app .fw-bold { letter-spacing: -.02em; }
+::selection { background: rgba(47,91,255,.18); }
+:focus-visible { outline: 3px solid rgba(47,91,255,.45); outline-offset: 2px; border-radius: 8px; }
+
+/* Masuk halus untuk isi halaman */
+/* Hanya opacity: transform pada pembungkus akan merusak elemen position:fixed (bar aksi) di dalamnya. */
+@keyframes tkFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes tkRise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+.tk-main > * { animation: tkFade .4s ease-out; }
+.tk-pagehead-inner, .tk-section, .tk-auth-card { animation: tkRise .5s cubic-bezier(.2,.7,.2,1); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* ---------- Header ---------- */
+.tk-header { background: rgba(255,255,255,.82); border-bottom: 1px solid rgba(16,24,40,.06); box-shadow: 0 1px 0 rgba(255,255,255,.6) inset; }
+.tk-logo span { background: var(--tk-grad-deep); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 800; letter-spacing: .02em; }
+.tk-logo img { filter: drop-shadow(0 4px 8px rgba(47,91,255,.35)); }
+.tk-city-btn { background: #fff; border: 1px solid var(--tk-line); box-shadow: var(--tk-shadow-sm); transition: .2s; }
+.tk-city-btn:hover { border-color: #C7D2FE; background: var(--tk-soft); }
+.tk-icon-btn { background: #fff; border: 1px solid var(--tk-line); transition: .2s; }
+.tk-icon-btn:hover { background: var(--tk-soft); color: var(--tk-secondary); }
+.tk-avatar { background: var(--tk-grad); box-shadow: 0 0 0 3px #fff, 0 0 0 4px #C7D2FE; }
+.tk-topnav a { font-weight: 600; color: #475467; transition: .2s; }
+.tk-topnav a.active { background: var(--tk-ink); color: #fff; }
+
+/* ---------- Bottom nav ---------- */
+.tk-bottomnav { border-top: 0; background: rgba(255,255,255,.94); backdrop-filter: saturate(180%) blur(16px); box-shadow: 0 -1px 0 var(--tk-line), 0 -12px 30px rgba(16,24,40,.06); }
+.tk-bottomnav a { position: relative; color: #98A2B3; font-weight: 600; font-size: .66rem; transition: color .2s; }
+.tk-bottomnav a i { width: 46px; height: 28px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: 1.15rem; transition: background .25s, transform .25s; }
+.tk-bottomnav a.active { color: var(--tk-secondary); }
+.tk-bottomnav a.active i { background: var(--tk-soft); transform: translateY(-1px); }
+.tk-bottomnav a span { max-width: 84px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- Page head ---------- */
+.tk-pagehead { position: relative; margin: 0 calc(50% - 50vw) 18px; padding: 18px 0 26px; color: #fff; background: var(--tk-grad-deep); overflow: hidden; border-radius: 0 0 28px 28px; }
+.tk-pagehead::before, .tk-pagehead::after { content: ''; position: absolute; border-radius: 50%; pointer-events: none; }
+.tk-pagehead::before { width: 260px; height: 260px; right: -60px; top: -120px; background: radial-gradient(circle, rgba(236,72,153,.55), transparent 65%); }
+.tk-pagehead::after { width: 220px; height: 220px; left: -80px; bottom: -140px; background: radial-gradient(circle, rgba(47,91,255,.6), transparent 65%); }
+.tk-pagehead-inner { position: relative; z-index: 1; max-width: 1140px; margin: 0 auto; padding: 0 16px; }
+.tk-pagehead h1 { font-size: 1.45rem; font-weight: 800; margin: 0; color: #fff; }
+.tk-pagehead p { margin: 2px 0 0; font-size: .84rem; color: rgba(255,255,255,.78); }
+.tk-pagehead-ic { width: 48px; height: 48px; border-radius: 15px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 1.35rem; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25); box-shadow: inset 0 1px 0 rgba(255,255,255,.25); }
+.tk-pagehead-crumbs { display: flex; align-items: center; gap: 6px; font-size: .74rem; color: rgba(255,255,255,.65); margin-bottom: 12px; }
+.tk-pagehead-crumbs a { color: rgba(255,255,255,.8); text-decoration: none; }
+.tk-pagehead-crumbs .bi-chevron-right { font-size: .6rem; opacity: .6; }
+.tk-pagehead-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.3); color: #fff; text-decoration: none; font-size: .8rem; font-weight: 600; white-space: nowrap; transition: .2s; }
+.tk-pagehead-btn:hover { background: #fff; color: var(--tk-primary); }
+@media (min-width: 992px) { .tk-pagehead { padding: 30px 0 40px; border-radius: 0 0 40px 40px; } .tk-pagehead h1 { font-size: 2rem; } .tk-pagehead p { font-size: .95rem; } }
+.tk-search-lift { margin-top: -38px; position: relative; z-index: 2; margin-bottom: 8px; }
+.tk-account-spacer { height: 14px; }
+
+/* ---------- Hero beranda ---------- */
+.tk-hero { background: radial-gradient(120% 90% at 100% 0%, rgba(124,58,237,.22), transparent 55%), radial-gradient(90% 70% at 0% 0%, rgba(47,91,255,.2), transparent 60%), linear-gradient(180deg, #E8EEFF 0%, var(--tk-page) 100%); }
+.tk-tagline { font-weight: 800 !important; letter-spacing: -.03em; background: var(--tk-grad-deep); -webkit-background-clip: text; background-clip: text; color: transparent !important; }
+.tk-greet { background: rgba(255,255,255,.85); backdrop-filter: blur(10px); border: 1px solid #fff; box-shadow: var(--tk-shadow); }
+.tk-menu .ic { border: 0; border-radius: 20px; box-shadow: var(--tk-shadow); transition: transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s; position: relative; overflow: hidden; }
+.tk-menu .ic::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,.7), transparent 55%); pointer-events: none; }
+.tk-menu a:nth-child(1) .ic { background: #FFF4E0; } .tk-menu a:nth-child(2) .ic { background: #E8EEFF; } .tk-menu a:nth-child(3) .ic { background: #FDE8F3; } .tk-menu a:nth-child(4) .ic { background: #E3F8EF; }
+.tk-menu a:hover .ic { transform: translateY(-3px); box-shadow: var(--tk-shadow-lg); }
+.tk-menu a { font-weight: 600; }
+.tk-banner { border-radius: 22px; box-shadow: var(--tk-shadow-lg); }
+.tk-dots button, .tk-dots span { transition: width .3s, background .3s; }
+
+/* ---------- Section ---------- */
+.tk-section-head h2 { font-size: 1.2rem; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+.tk-section-head h2::before { content: ''; width: 5px; height: 20px; border-radius: 4px; background: var(--tk-grad); flex-shrink: 0; }
+.tk-section-head a { color: var(--tk-secondary); display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 999px; background: var(--tk-soft); font-size: .8rem; }
+.tk-section-head a:hover { background: var(--tk-secondary); color: #fff; }
+
+/* ---------- Kartu poster ---------- */
+.tk-poster { border-radius: 16px; box-shadow: 0 10px 22px -10px rgba(16,24,40,.45); }
+.tk-poster img { transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.tk-poster-card:hover .tk-poster img, .tk-grid a:hover .tk-poster img { transform: scale(1.06); }
+.tk-poster-title { font-weight: 700; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tk-rank { font-weight: 800; color: #fff; -webkit-text-stroke: 2.5px var(--tk-primary); text-shadow: 0 8px 18px rgba(14,42,92,.3); }
+.tk-grid > * { transition: transform .25s; }
+@media (hover: hover) { .tk-grid > *:hover { transform: translateY(-4px); } }
+
+/* ---------- Kartu umum ---------- */
+.tk-card { border: 1px solid rgba(16,24,40,.04); box-shadow: var(--tk-shadow-sm), 0 8px 20px -12px rgba(16,24,40,.12); border-radius: var(--tk-radius); }
+.tk-card-title { font-weight: 800; font-size: 1rem; letter-spacing: -.01em; }
+.tk-list .tk-list-item, .tk-ticket-mini, .tk-venue-item { border: 1px solid rgba(16,24,40,.04); box-shadow: var(--tk-shadow-sm), 0 8px 20px -14px rgba(16,24,40,.18); transition: transform .2s, box-shadow .2s, border-color .2s; }
+@media (hover: hover) {
+    .tk-list .tk-list-item:hover, .tk-ticket-mini:hover, .tk-venue-item:hover { transform: translateY(-2px); box-shadow: var(--tk-shadow); border-color: #C7D2FE; }
+}
+.tk-ticket-mini { border-radius: 18px; position: relative; }
+.tk-ticket-mini .seat b { background: var(--tk-grad); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: 1.4rem; }
+.tk-venue-item .ic { background: var(--tk-grad); color: #fff; border-radius: 14px; box-shadow: var(--tk-shadow-brand); }
+.tk-venue-item .bi-chevron-right { transition: transform .2s; }
+.tk-venue-item:hover .bi-chevron-right { transform: translateX(3px); color: var(--tk-secondary); }
+
+/* ---------- Tombol ---------- */
+.btn-tk, .btn-primary-tk { background: var(--tk-grad); background-size: 140% 140%; border-radius: 14px; font-weight: 700; box-shadow: var(--tk-shadow-brand); transition: transform .15s, box-shadow .2s, background-position .4s, filter .2s; }
+.btn-tk:hover, .btn-primary-tk:hover { background-position: 100% 0; transform: translateY(-1px); box-shadow: 0 14px 28px -10px rgba(124,58,237,.6); }
+.btn-tk:active, .btn-primary-tk:active { transform: translateY(0) scale(.98); }
+.btn-tk:disabled { background: #D0D5DD; box-shadow: none; transform: none; }
+.tk-btn-ghost { background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.35); color: #fff; border-radius: 999px; font-weight: 600; }
+.tk-btn-ghost:hover { background: #fff; color: var(--tk-primary); }
+
+/* ---------- Form ---------- */
+body.tk-app .form-control, body.tk-app .form-select { border-radius: 14px; border: 1.5px solid var(--tk-line); padding: .7rem .95rem; font-size: .95rem; background-color: #fff; transition: border-color .2s, box-shadow .2s; }
+body.tk-app .form-control-sm, body.tk-app .form-select-sm { padding: .5rem .8rem; border-radius: 12px; font-size: .88rem; }
+body.tk-app .form-control:focus, body.tk-app .form-select:focus { border-color: var(--tk-secondary); box-shadow: 0 0 0 4px rgba(47,91,255,.12); }
+body.tk-app .form-label { font-weight: 600; font-size: .85rem; color: #344054; margin-bottom: .35rem; }
+body.tk-app .form-check-input:checked { background-color: var(--tk-secondary); border-color: var(--tk-secondary); }
+.tk-search .form-control { border-radius: 999px !important; padding-left: 46px !important; box-shadow: var(--tk-shadow); border-color: transparent !important; height: 52px; }
+.tk-search > i { color: var(--tk-secondary); font-size: 1.05rem; }
+
+/* ---------- Tab & chip ---------- */
+.tk-tabs { background: #fff; padding: 5px; border-radius: 999px; box-shadow: var(--tk-shadow-sm); border: 1px solid var(--tk-line); display: inline-flex; max-width: 100%; }
+.tk-tabs a, .tk-tabs button { border: 0; background: transparent; color: #475467; transition: .2s; }
+.tk-tabs a.active, .tk-tabs button.active { background: var(--tk-grad); color: #fff; box-shadow: var(--tk-shadow-brand); }
+.tk-chip { border: 1.5px solid var(--tk-line); font-weight: 600; transition: .2s; }
+.tk-chip:hover { border-color: #A5B4FC; color: var(--tk-secondary); }
+.tk-chip.active { background: var(--tk-ink); border-color: var(--tk-ink); color: #fff; }
+.tk-underline-tabs { background: #fff; border: 1px solid var(--tk-line) !important; border-radius: 999px !important; padding: 5px !important; gap: 4px; box-shadow: var(--tk-shadow-sm); }
+.tk-underline-tabs a, .tk-underline-tabs button { border-radius: 999px; border-bottom: 0 !important; padding: 10px 8px; transition: .2s; }
+.tk-underline-tabs .active { background: var(--tk-grad); color: #fff !important; box-shadow: var(--tk-shadow-brand); }
+
+/* Tanggal & jam (jadwal) */
+.tk-date { border-radius: 16px; border: 1.5px solid var(--tk-line); transition: .2s; }
+.tk-date.active { background: var(--tk-grad); border-color: transparent; box-shadow: var(--tk-shadow-brand); }
+.tk-time { border-radius: 12px; border: 1.5px solid #C7D2FE; font-weight: 700; transition: .15s; }
+.tk-time:hover:not(.disabled) { background: var(--tk-secondary); color: #fff; border-color: var(--tk-secondary); transform: translateY(-2px); box-shadow: var(--tk-shadow-brand); }
+.tk-venue-block { border-radius: 20px; }
+
+/* ---------- Status, promo, kosong ---------- */
+.tk-promo-card { border-radius: 20px; transition: transform .25s, box-shadow .25s; box-shadow: var(--tk-shadow); }
+@media (hover: hover) { .tk-promo-card:hover { transform: translateY(-4px); box-shadow: var(--tk-shadow-lg); } }
+.tk-promo-code { border: 1.5px dashed var(--tk-secondary); background: var(--tk-soft); color: var(--tk-secondary); font-weight: 800; letter-spacing: .08em; border-radius: 10px; padding: 4px 10px; }
+.tk-empty { padding: 48px 20px; }
+.tk-empty i { width: 84px; height: 84px; margin: 0 auto 14px; border-radius: 50%; display: flex !important; align-items: center; justify-content: center; font-size: 2.2rem; color: var(--tk-secondary) !important; background: radial-gradient(circle at 30% 30%, #fff, var(--tk-soft)); box-shadow: inset 0 0 0 8px rgba(47,91,255,.06); }
+.tk-status-hero .ic, .tk-status-hero > i { filter: drop-shadow(0 10px 20px rgba(22,163,74,.25)); }
+.tk-countdown-bar { background: linear-gradient(90deg, #FFF7E6, #FFEFD1); border-bottom: 1px solid #FCD9A5; }
+.tk-profile-card { background: var(--tk-grad-deep); border-radius: 24px; padding: 22px; box-shadow: var(--tk-shadow-lg); position: relative; overflow: hidden; }
+.tk-profile-card::after { content: ''; position: absolute; width: 220px; height: 220px; right: -70px; top: -90px; border-radius: 50%; background: radial-gradient(circle, rgba(236,72,153,.5), transparent 65%); }
+.tk-profile-card > * { position: relative; z-index: 1; }
+.tk-stats div { border: 1px solid rgba(16,24,40,.04); box-shadow: var(--tk-shadow-sm); border-radius: 18px; padding: 14px 6px; }
+.tk-stats b { font-size: 1.45rem; font-weight: 800; background: var(--tk-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.tk-menu-list { border-radius: 20px; box-shadow: var(--tk-shadow-sm), 0 8px 20px -14px rgba(16,24,40,.18); }
+.tk-menu-list a, .tk-menu-list button { transition: background .2s; }
+.tk-menu-list a:hover, .tk-menu-list button:hover { background: #F9FAFF; }
+.tk-menu-list i:first-child { background: var(--tk-soft); border-radius: 12px; }
+.tk-actionbar { box-shadow: 0 -12px 30px rgba(16,24,40,.10); border-top: 0; backdrop-filter: blur(14px); }
+.tk-pay-option { border-radius: 16px !important; transition: .2s; }
+.tk-detail-hero { border-radius: 0 0 28px 28px; overflow: hidden; }
+
+/* ---------- Footer ---------- */
+.tk-footer { background: var(--tk-grad-deep); position: relative; overflow: hidden; border-radius: 40px 40px 0 0; }
+.tk-footer::before { content: ''; position: absolute; width: 420px; height: 420px; right: -120px; top: -200px; border-radius: 50%; background: radial-gradient(circle, rgba(236,72,153,.35), transparent 65%); }
+.tk-footer .tk-wrap { position: relative; }
+.tk-footer .tk-logo span { background: none; color: #fff; -webkit-background-clip: initial; }
+
+/* ==========================================================================
+   Halaman autentikasi
+   ========================================================================== */
+.tk-authpage { min-height: calc(100vh - var(--tk-header-h)); display: grid; grid-template-columns: 1fr; }
+@media (min-width: 992px) { .tk-authpage { grid-template-columns: 1.05fr 1fr; } }
+.tk-auth-art { display: none; position: relative; overflow: hidden; color: #fff; background: var(--tk-grad-deep); padding: 56px; }
+@media (min-width: 992px) { .tk-auth-art { display: flex; flex-direction: column; justify-content: center; } }
+.tk-auth-art::before { content: ''; position: absolute; width: 520px; height: 520px; right: -180px; top: -200px; border-radius: 50%; background: radial-gradient(circle, rgba(236,72,153,.5), transparent 65%); }
+.tk-auth-art::after { content: ''; position: absolute; width: 460px; height: 460px; left: -200px; bottom: -220px; border-radius: 50%; background: radial-gradient(circle, rgba(47,91,255,.6), transparent 65%); }
+.tk-auth-art > * { position: relative; z-index: 1; }
+.tk-auth-art h2 { font-size: 2.4rem; font-weight: 800; line-height: 1.12; letter-spacing: -.03em; max-width: 460px; }
+.tk-auth-art h2 span { color: var(--tk-accent); }
+.tk-auth-art .lead { color: rgba(255,255,255,.75); font-size: 1rem; max-width: 420px; }
+.tk-auth-perk { display: flex; gap: 12px; align-items: center; margin-top: 14px; font-size: .92rem; color: rgba(255,255,255,.9); }
+.tk-auth-perk i { width: 40px; height: 40px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); font-size: 1.1rem; }
+.tk-auth-ticket { margin-top: 40px; width: 340px; max-width: 100%; transform: rotate(-4deg); background: #fff; color: var(--tk-ink); border-radius: 20px; display: flex; box-shadow: 0 40px 80px -20px rgba(0,0,0,.5); overflow: hidden; }
+.tk-auth-ticket .l { flex: 1; padding: 18px; border-right: 2px dashed #E4E7EC; }
+.tk-auth-ticket .r { width: 96px; display: flex; align-items: center; justify-content: center; background: var(--tk-soft); font-size: 2.6rem; color: var(--tk-primary); }
+.tk-auth-ticket small { color: var(--tk-muted); display: block; font-size: .68rem; text-transform: uppercase; letter-spacing: .08em; }
+.tk-auth-form { display: flex; align-items: flex-start; justify-content: center; padding: 0 16px 40px; }
+@media (min-width: 992px) { .tk-auth-form { align-items: center; padding: 40px; } }
+.tk-auth-box { width: 100%; max-width: 430px; }
+.tk-auth-top { margin: 0 calc(50% - 50vw) 0; padding: 26px 20px 64px; text-align: center; color: #fff; background: var(--tk-grad-deep); border-radius: 0 0 32px 32px; position: relative; overflow: hidden; }
+.tk-auth-top::after { content: ''; position: absolute; width: 240px; height: 240px; right: -80px; top: -110px; border-radius: 50%; background: radial-gradient(circle, rgba(236,72,153,.55), transparent 65%); }
+.tk-auth-top > * { position: relative; z-index: 1; }
+@media (min-width: 992px) { .tk-auth-top { display: none; } }
+.tk-auth-top .mark { width: 60px; height: 60px; border-radius: 18px; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.3); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+.tk-auth-card { background: #fff; border-radius: 24px; padding: 26px 22px; box-shadow: var(--tk-shadow-lg); margin-top: -44px; position: relative; z-index: 2; border: 1px solid rgba(16,24,40,.04); }
+@media (min-width: 992px) { .tk-auth-card { margin-top: 0; padding: 36px; } }
+.tk-auth-card h1 { font-size: 1.5rem; font-weight: 800; margin-bottom: 4px; }
+.tk-auth-card .sub { color: var(--tk-muted); font-size: .9rem; margin-bottom: 22px; }
+.tk-field { position: relative; }
+.tk-field > .bi:first-child { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #98A2B3; font-size: 1.05rem; pointer-events: none; transition: color .2s; }
+.tk-field .form-control { padding-left: 44px !important; height: 50px; }
+.tk-field:focus-within > .bi:first-child { color: var(--tk-secondary); }
+.tk-field .tk-eye { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); border: 0; background: none; color: #98A2B3; width: 40px; height: 40px; border-radius: 10px; }
+.tk-field .tk-eye:hover { color: var(--tk-secondary); background: var(--tk-soft); }
+.tk-auth-card .btn-tk { height: 52px; font-size: 1rem; }
+.tk-or { display: flex; align-items: center; gap: 12px; color: #98A2B3; font-size: .78rem; margin: 20px 0 14px; }
+.tk-or::before, .tk-or::after { content: ''; flex: 1; height: 1px; background: var(--tk-line); }
+.tk-demo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tk-demo button { border: 1.5px solid var(--tk-line); background: #fff; border-radius: 14px; padding: 10px; text-align: left; font-size: .78rem; transition: .2s; }
+.tk-demo button:hover { border-color: var(--tk-secondary); background: var(--tk-soft); }
+.tk-demo button b { display: block; font-size: .85rem; }
+.tk-demo button i { color: var(--tk-secondary); }
+.tk-pw-meter { height: 6px; border-radius: 99px; background: var(--tk-line); overflow: hidden; margin-top: 8px; }
+.tk-pw-meter span { display: block; height: 100%; width: 0; border-radius: 99px; transition: width .3s, background .3s; }
+
+/* ---------- Denah kursi (gaya teater gelap) ---------- */
+.tk-seat-page { background: radial-gradient(120% 60% at 50% 0%, #1B2550 0%, #0A0F1F 55%); }
+.tk-seat-head { background: rgba(10,15,31,.7); backdrop-filter: blur(12px); position: sticky; top: var(--tk-header-h); z-index: 5; }
+.tk-seat-times .tk-time.active { background: var(--tk-grad); border-color: transparent; box-shadow: 0 8px 20px -8px rgba(124,58,237,.8); }
+.tk-zone-price .z { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.1); }
+.tk-stage { color: #A5B4FC; font-weight: 700; }
+.tk-stage::before { height: 26px; border-top: 5px solid transparent; border-image: linear-gradient(90deg, transparent, #60A5FA, #A78BFA, #60A5FA, transparent) 1; border-radius: 0; background: radial-gradient(60% 100% at 50% 0%, rgba(96,165,250,.25), transparent 70%); box-shadow: none; }
+.tk-seat { border-radius: 9px 9px 6px 6px; box-shadow: inset 0 -3px 0 rgba(0,0,0,.18), 0 2px 4px rgba(0,0,0,.25); transition: transform .12s, box-shadow .2s; }
+.tk-seat:hover:not(.taken) { transform: translateY(-2px) scale(1.06); box-shadow: inset 0 -3px 0 rgba(0,0,0,.18), 0 6px 14px rgba(0,0,0,.4); }
+.tk-seat.selected { background: #fff; outline: 0; color: #059669; box-shadow: 0 0 0 3px #10B981, 0 0 18px rgba(16,185,129,.7); animation: tkPop .25s ease-out; }
+@keyframes tkPop { 0% { transform: scale(.85); } 60% { transform: scale(1.15); } 100% { transform: scale(1); } }
+.tk-seat.taken { background: #1E293B; box-shadow: none; }
+.tk-row-label { color: #64748B; font-weight: 700; font-size: .7rem; width: 18px; text-align: center; }
+.tk-actionbar .seats { font-weight: 800; color: var(--tk-secondary); }
+.tk-actionbar .val { font-weight: 800; }
+
+/* ---------- Ringkasan & tiket ---------- */
+.tk-ticket { border-radius: 24px; box-shadow: var(--tk-shadow-lg); overflow: hidden; }
+.tk-ticket-top { background: var(--tk-grad-deep) !important; }
+.tk-ticket-qr img { border-radius: 12px; }
+.tk-kv { padding: 6px 0; }
+.tk-seat-chip { background: var(--tk-grad); color: #fff; border-radius: 10px; box-shadow: var(--tk-shadow-brand); }
+.tk-status-pill { font-weight: 700; }
+.tk-copy-field { border-radius: 14px; }
+.tk-fac { border-radius: 999px; }
+
+/* ---------- Desktop ---------- */
+@media (min-width: 992px) {
+    .tk-section { margin-top: 36px; }
+    .tk-card { padding: 20px; }
+}
+
+/* ---------- Foto venue ---------- */
+.tk-venue-item .ic.ic-photo { width: 64px; height: 48px; padding: 0; overflow: hidden; background: #E2E8F0; box-shadow: none; }
+.tk-venue-item .ic.ic-photo img { width: 100%; height: 100%; object-fit: cover; }
+.tk-venue-head.has-photo { position: relative; background: linear-gradient(180deg, rgba(8,12,30,.55) 0%, rgba(8,12,30,.88) 100%), var(--venue-photo) center / cover no-repeat; padding: 56px 0 26px; }

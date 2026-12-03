@@ -1,0 +1,16 @@
+.env
+/vendor/
+/writable/cache/*
+/writable/logs/*
+/writable/session/*
+/writable/uploads/*
+/writable/debugbar/*
+!/writable/**/index.html
+/public/uploads/posters/*
+!/public/uploads/posters/.htaccess
+!/public/uploads/posters/index.html
+.phpunit.cache
+/build/
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,5 @@
+# Direktori upload tidak boleh mengeksekusi skrip (PRD 7.3)
+<FilesMatch "\.(php|phtml|php[0-9]|phar|pl|py|cgi|sh)$">
+    Require all denied
+</FilesMatch>
+Options -Indexes -ExecCGI

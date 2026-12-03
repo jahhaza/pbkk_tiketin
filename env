@@ -1,0 +1,61 @@
+#--------------------------------------------------------------------
+# TIKETIN - salin file ini menjadi .env lalu sesuaikan nilainya.
+# JANGAN commit file .env ke Git (sudah diabaikan oleh .gitignore).
+#--------------------------------------------------------------------
+
+CI_ENVIRONMENT = development
+
+#--------------------------------------------------------------------
+# APP
+#--------------------------------------------------------------------
+app.baseURL = 'http://localhost:8080/'
+app.indexPage = ''
+app.appTimezone = 'Asia/Jakarta'
+# app.forceGlobalSecureRequests = true   # aktifkan di production (HTTPS)
+
+#--------------------------------------------------------------------
+# DATABASE (MySQL 8 / MariaDB)
+#--------------------------------------------------------------------
+database.default.hostname = localhost
+database.default.database = tiketin
+database.default.username = root
+database.default.password =
+database.default.DBDriver = MySQLi
+database.default.DBPrefix =
+database.default.port = 3306
+database.default.charset = utf8mb4
+database.default.DBCollat = utf8mb4_unicode_ci
+
+#--------------------------------------------------------------------
+# ENCRYPTION (jalankan: php spark key:generate)
+#--------------------------------------------------------------------
+# encryption.key =
+
+#--------------------------------------------------------------------
+# TIKETIN
+#--------------------------------------------------------------------
+tiketin.adminFee = 5000
+tiketin.bookingTimeoutMinutes = 15
+tiketin.requireEventApproval = true
+tiketin.paymentGateway = 'sandbox'
+# Kunci rahasia untuk verifikasi signature webhook (HMAC-SHA256). Ganti di production!
+tiketin.webhookSecret = 'ganti-dengan-secret-acak-yang-panjang'
+tiketin.sendTicketEmail = false
+
+# Payment gateway sungguhan (Midtrans Snap). Set paymentGateway = 'midtrans' lalu isi kunci
+# dari dashboard Midtrans. Payment Notification URL di dashboard: https://DOMAIN-ANDA/webhooks/midtrans
+# tiketin.midtransServerKey = 'SB-Mid-server-xxxx'
+# tiketin.midtransClientKey = 'SB-Mid-client-xxxx'
+# tiketin.midtransProduction = false
+
+#--------------------------------------------------------------------
+# EMAIL (opsional, untuk kirim e-ticket & reset password)
+#--------------------------------------------------------------------
+# email.fromEmail = 'noreply@tiketin.test'
+# email.fromName = 'TIKETIN'
+# email.protocol = 'smtp'
+# email.SMTPHost = 'smtp.mailtrap.io'
+# email.SMTPUser =
+# email.SMTPPass =
+# email.SMTPPort = 2525
+# email.mailType = 'html'
